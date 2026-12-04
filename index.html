@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. D. Escobar, MD, FACOG | Bilingual OB/GYN Care (@drdescobar)</title>
+  <meta name="description" content="Board-Certified OB/GYN originally from Colombia, trained at Bronx-Lebanon Hospital / Mount Sinai. Compassionate, evidence-based women's health and prenatal care in English and Español." />
+
+  <!-- Typography: Plus Jakarta Sans (Display/Headings) + Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clinical: {
+              DEFAULT: '#0F4C5C',
+              dark: '#0A3743',
+              light: '#16657A',
+              tint: '#EAF2F4'
+            },
+            alabaster: {
+              DEFAULT: '#FAF9F6',
+              warm: '#F3F0E9'
+            },
+            sage: {
+              DEFAULT: '#6F8E7B',
+              light: '#EBF1ED',
+              dark: '#4D6B59',
+              border: '#CFE0D5'
+            },
+            ink: {
+              DEFAULT: '#14262B',
+              muted: '#4B5E64'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            luxury: '0 20px 45px -18px rgba(15, 76, 92, 0.14)',
+            card: '0 10px 30px -14px rgba(15, 76, 92, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body {
+      background-color: #FAF9F6;
+      color: #14262B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Weighted luxury transitions */
+    .luxury-transition {
+      transition: transform 0.38s var(--ease-luxury),
+                  box-shadow 0.38s var(--ease-luxury),
+                  border-color 0.28s var(--ease-luxury),
+                  background-color 0.28s var(--ease-luxury),
+                  color 0.28s var(--ease-luxury);
+    }
+
+    /* Accordion animation for Patient Education Hub */
+    .guide-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s var(--ease-luxury), opacity 0.32s ease;
+      opacity: 0;
+    }
+    .guide-card[data-expanded="true"] .guide-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .guide-panel-inner {
+      overflow: hidden;
+    }
+    .guide-chevron {
+      transition: transform 0.38s var(--ease-luxury);
+    }
+    .guide-card[data-expanded="true"] .guide-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hover isolation for touch devices */
+    @media (hover: hover) and (pointer: fine) {
+      .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px -18px rgba(15, 76, 92, 0.16);
+      }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Subtle architectural dot pattern for hero backdrop */
+    .clinical-grid {
+      background-image: radial-gradient(rgba(15, 76, 92, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Ensure minimum 16px on mobile form controls to prevent iOS zoom */
+    input, select, textarea {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-alabaster text-ink selection:bg-clinical/15 selection:text-clinical">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 w-full bg-alabaster/92 backdrop-blur-md border-b border-clinical/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Brand Identity -->
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 min-h-[44px] py-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-clinical rounded-lg">
+          <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-clinical text-white flex items-center justify-center font-display font-bold text-sm sm:text-lg shadow-sm luxury-transition group-hover:bg-clinical-dark shrink-0">
+            DE
+          </span>
+          <span class="flex flex-col leading-tight min-w-0">
+            <span class="font-display font-bold text-sm sm:text-lg text-ink tracking-tight truncate">Dr. D. Escobar</span>
+            <span class="text-[11px] sm:text-xs text-ink-muted font-medium truncate" data-i18n="nav.subtitle">Board-Certified OB/GYN</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+          <a href="#about" class="text-sm font-medium text-ink-muted hover:text-clinical py-2 luxury-transition" data-i18n="nav.about">About &amp; Credentials</a>
+          <a href="#guides" class="text-sm font-medium text-ink-muted hover:text-clinical py-2 luxury-transition" data-i18n="nav.guides">Patient Guides</a>
+          <a href="#services" class="text-sm font-medium text-ink-muted hover:text-clinical py-2 luxury-transition" data-i18n="nav.services">Services</a>
+          <a href="#consultation" class="text-sm font-medium text-ink-muted hover:text-clinical py-2 luxury-transition" data-i18n="nav.contact">Consultation</a>
+        </nav>
+
+        <!-- Right Controls: Language Toggle + Primary CTA + Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <!-- Instant Bilingual Toggle (EN / ES) -->
+          <div class="inline-flex items-center p-0.5 sm:p-1 rounded-full bg-white border border-clinical/15 shadow-xs min-h-[44px]" role="group" aria-label="Language switcher">
+            <button
+              type="button"
+              id="lang-btn-en"
+              onclick="setLanguage('en')"
+              aria-pressed="true"
+              class="min-h-[38px] min-w-[44px] px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold luxury-transition bg-clinical text-white cursor-pointer"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              id="lang-btn-es"
+              onclick="setLanguage('es')"
+              aria-pressed="false"
+              class="min-h-[38px] min-w-[44px] px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold luxury-transition text-ink-muted hover:text-clinical cursor-pointer"
+            >
+              ES
+            </button>
+          </div>
+
+          <!-- Desktop Book Button -->
+          <a
+            href="#consultation"
+            class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full bg-clinical text-white text-sm font-semibold hover:bg-clinical-dark shadow-sm luxury-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-clinical"
+            data-i18n="nav.cta"
+          >
+            Book Visit
+          </a>
+
+          <!-- Mobile Drawer Trigger -->
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-clinical/15 bg-white text-ink hover:text-clinical luxury-transition cursor-pointer"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-clinical/10 bg-alabaster px-4 pt-3 pb-5 shadow-lg">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+        <a href="#about" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-xl text-base font-medium text-ink hover:bg-clinical/5 hover:text-clinical" data-i18n="nav.about">About &amp; Credentials</a>
+        <a href="#guides" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-xl text-base font-medium text-ink hover:bg-clinical/5 hover:text-clinical" data-i18n="nav.guides">Patient Guides</a>
+        <a href="#services" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-xl text-base font-medium text-ink hover:bg-clinical/5 hover:text-clinical" data-i18n="nav.services">Services</a>
+        <a href="#consultation" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-xl text-base font-medium text-ink hover:bg-clinical/5 hover:text-clinical" data-i18n="nav.contact">Consultation</a>
+        <div class="pt-3 mt-2 border-t border-clinical/10">
+          <a
+            href="#consultation"
+            class="mobile-nav-link w-full min-h-[48px] inline-flex items-center justify-center px-5 py-3 rounded-full bg-clinical text-white font-semibold text-base hover:bg-clinical-dark luxury-transition"
+            data-i18n="hero.ctaPrimary"
+          >
+            Request a Consultation
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-28">
+      <div class="absolute inset-0 clinical-grid opacity-60 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sage-light/70 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Clinical Authority & Patient Messaging -->
+          <div class="lg:col-span-7 min-w-0 space-y-6 sm:space-y-7">
+            <!-- Credential Badge -->
+            <div class="inline-flex items-center gap-2.5 max-w-full px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full bg-sage-light border border-sage-border text-sage-dark text-xs sm:text-sm font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+              <span class="leading-snug" data-i18n="hero.badge">Board-Certified OB/GYN • Bilingual Care (English &amp; Español)</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] text-ink leading-[1.12] tracking-tight" data-i18n="hero.headline">
+              Compassionate, Evidence-Based Women's Health &amp; Prenatal Care
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl" data-i18n="hero.subheadline">
+              Trained at Bronx-Lebanon Hospital / Mount Sinai, Dr. D. Escobar combines rigorous New York academic medical training with clear, unhurried patient education—empowering women across every stage of life in both English and Spanish.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a
+                href="#consultation"
+                class="min-h-[50px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-clinical text-white font-semibold text-base shadow-luxury hover:bg-clinical-dark luxury-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-clinical"
+              >
+                <span data-i18n="hero.ctaPrimary">Request a Consultation</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <a
+                href="#guides"
+                class="min-h-[50px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-clinical border border-clinical/20 font-semibold text-base hover:border-clinical/45 hover:bg-clinical-tint/50 luxury-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-clinical"
+                data-i18n="hero.ctaSecondary"
+              >
+                Explore Patient Guides
+              </a>
+            </div>
+
+            <!-- Trust Micro-Strip -->
+            <div class="pt-4 border-t border-clinical/10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+              <div>
+                <p class="font-display font-bold text-sm text-clinical" data-i18n="hero.trust1Title">Mt. Sinai / Bronx-Lebanon</p>
+                <p class="text-xs sm:text-sm text-ink-muted mt-0.5" data-i18n="hero.trust1Desc">OB/GYN Residency Training</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-sm text-clinical" data-i18n="hero.trust2Title">Originally from Colombia</p>
+                <p class="text-xs sm:text-sm text-ink-muted mt-0.5" data-i18n="hero.trust2Desc">Warm, culturally attentive care</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-sm text-clinical" data-i18n="hero.trust3Title">@drdescobar Education</p>
+                <p class="text-xs sm:text-sm text-ink-muted mt-0.5" data-i18n="hero.trust3Desc">Trusted Spanish &amp; English Reels</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Portrait Card with Graceful Fallback & Floating Badge -->
+          <div class="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-md">
+              <!-- Soft decorative offset layer -->
+              <div class="hidden sm:block absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-sage-light via-alabaster-warm to-clinical-tint border border-clinical/10 -z-10" aria-hidden="true"></div>
+
+              <!-- Portrait Card -->
+              <div class="relative bg-white rounded-[1.75rem] p-3 sm:p-4 border border-clinical/12 shadow-luxury">
+                <div class="relative aspect-[4/4.4] w-full rounded-[1.35rem] overflow-hidden bg-gradient-to-b from-clinical-tint to-sage-light flex items-center justify-center">
+
+                  <!-- Graceful Fallback Layer (always present behind img or shown on error) -->
+                  <div id="headshot-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-[#EBF2F4] via-[#F7F6F1] to-[#E9F0EC]">
+                    <div class="w-24 h-24 rounded-full bg-clinical text-white flex items-center justify-center font-display font-bold text-3xl shadow-md mb-4">
+                      DE
+                    </div>
+                    <p class="font-display font-bold text-lg text-clinical">Dr. D. Escobar, MD</p>
+                    <p class="text-sm text-ink-muted mt-1" data-i18n="hero.fallbackSubtitle">Board-Certified OB/GYN • @drdescobar</p>
+                  </div>
+
+                  <!-- Doctor Headshot <img> with graceful fallback -->
+                  <img
+                    id="doctor-headshot"
+                    src="./doctor-headshot.webp"
+                    alt="Portrait of Dr. D. Escobar, Board-Certified OB/GYN"
+                    class="relative z-10 w-full h-full object-cover object-center transition-opacity duration-300"
+                    onerror="this.style.opacity='0'; this.setAttribute('aria-hidden', 'true');"
+                  />
+
+                  <!-- Subtle bottom gradient for badge legibility -->
+                  <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-clinical/10 via-transparent to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+                </div>
+
+                <!-- Floating Credential Badge -->
+                <div class="relative z-20 -mt-10 mx-2 sm:mx-3 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-clinical/15 shadow-card flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-10 h-10 rounded-xl bg-clinical-tint text-clinical flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-display font-bold text-sm text-ink leading-snug" data-i18n="hero.floatingTitle">ABOG Board-Certified</p>
+                      <p class="text-xs text-ink-muted leading-snug" data-i18n="hero.floatingSub">Bronx-Lebanon / Mt. Sinai Residency</p>
+                    </div>
+                  </div>
+                  <a
+                    href="https://www.instagram.com/drdescobar/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-sage-light text-sage-dark text-xs font-semibold hover:bg-sage/20 luxury-transition"
+                  >
+                    @drdescobar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS & ABOUT SECTION -->
+    <section id="about" class="py-14 sm:py-20 lg:py-24 bg-white border-y border-clinical/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+          <!-- Left Narrative -->
+          <div class="lg:col-span-5 min-w-0 space-y-5">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-sage-dark" data-i18n="about.eyebrow">
+              Meet Dr. D. Escobar
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink leading-tight" data-i18n="about.heading">
+              Clinical Excellence Rooted in Empathy &amp; Clear Communication
+            </h2>
+            <p class="text-base text-ink-muted leading-relaxed" data-i18n="about.p1">
+              Originally from Colombia, Dr. D. Escobar completed his Obstetrics and Gynecology residency at Bronx-Lebanon Hospital / Mount Sinai in New York—an intensive clinical environment that shaped his commitment to both high-level medical precision and deeply respectful bedside care.
+            </p>
+            <p class="text-base text-ink-muted leading-relaxed" data-i18n="about.p2">
+              He believes preventive medicine starts with conversation. Whether guiding expectant mothers through pregnancy or addressing hormonal transitions, Dr. Escobar ensures every patient feels heard, informed, and confident in her native language.
+            </p>
+
+            <!-- Bilingual Quote / Philosophy Box -->
+            <div class="p-5 rounded-2xl bg-alabaster border border-clinical/12">
+              <p class="text-sm sm:text-base font-medium text-clinical italic leading-relaxed" data-i18n="about.quote">
+                "When a woman truly understands what is happening in her body—without medical jargon or rushed visits—she can make decisions with peace of mind."
+              </p>
+              <p class="text-xs font-semibold text-ink-muted mt-2.5" data-i18n="about.quoteAuthor">
+                — Dr. D. Escobar, MD, FACOG
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Credentials Grid -->
+          <div class="lg:col-span-7 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+            <!-- Card 1 -->
+            <article class="bg-alabaster rounded-2xl p-6 border border-clinical/10 hover-lift luxury-transition">
+              <div class="w-11 h-11 rounded-xl bg-clinical text-white flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink" data-i18n="about.c1Title">Bronx-Lebanon / Mount Sinai Residency</h3>
+              <p class="text-sm text-ink-muted mt-2 leading-relaxed" data-i18n="about.c1Desc">
+                Completed rigorous OB/GYN residency training at Bronx-Lebanon Hospital / Mount Sinai, managing diverse, high-acuity obstetric and gynecologic care.
+              </p>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="bg-alabaster rounded-2xl p-6 border border-clinical/10 hover-lift luxury-transition">
+              <div class="w-11 h-11 rounded-xl bg-sage text-white flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink" data-i18n="about.c2Title">Board-Certified Specialist</h3>
+              <p class="text-sm text-ink-muted mt-2 leading-relaxed" data-i18n="about.c2Desc">
+                Board-Certified in Obstetrics and Gynecology, adhering to evidence-based ACOG guidelines across prenatal, preventive, and hormonal medicine.
+              </p>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="bg-alabaster rounded-2xl p-6 border border-clinical/10 hover-lift luxury-transition">
+              <div class="w-11 h-11 rounded-xl bg-clinical-tint text-clinical flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink" data-i18n="about.c3Title">Colombian Roots &amp; Bilingual Care</h3>
+              <p class="text-sm text-ink-muted mt-2 leading-relaxed" data-i18n="about.c3Desc">
+                Originally from Colombia, offering natural, culturally attuned consultations in both English and Spanish without language barriers.
+              </p>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="bg-alabaster rounded-2xl p-6 border border-clinical/10 hover-lift luxury-transition">
+              <div class="w-11 h-11 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink" data-i18n="about.c4Title">Preventive &amp; Educational Focus</h3>
+              <p class="text-sm text-ink-muted mt-2 leading-relaxed" data-i18n="about.c4Desc">
+                Dedicated to proactive screening, cardiovascular awareness in pregnancy, and accessible patient education via @drdescobar.
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PATIENT EDUCATION & REEL TOPICS HUB -->
+    <section id="guides" class="py-14 sm:py-20 lg:py-24 bg-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-light border border-sage-border text-sage-dark text-xs font-semibold uppercase tracking-wider" data-i18n="guides.eyebrow">
+              Patient Education &amp; Reel Topics
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink leading-tight" data-i18n="guides.heading">
+              Evidence-Based Guides from @drdescobar
+            </h2>
+            <p class="text-base text-ink-muted leading-relaxed" data-i18n="guides.subtitle">
+              Explore clear, medically grounded summaries inspired by Dr. Escobar's most requested educational Reels. Select any topic below to expand the clinical takeaways.
+            </p>
+          </div>
+
+          <a
+            href="https://www.instagram.com/drdescobar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-clinical/20 text-clinical font-semibold text-sm hover:bg-clinical hover:text-white luxury-transition self-start md:self-auto shrink-0"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.55a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+            </svg>
+            <span data-i18n="guides.followBtn">Follow @drdescobar</span>
+          </a>
+        </div>
+
+        <!-- 4 Interactive Expandable Resource Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+          <!-- Topic 1: Exercise & Fitness During Pregnancy -->
+          <article class="guide-card bg-white rounded-2xl border border-clinical/12 shadow-card overflow-hidden luxury-transition" data-expanded="true">
+            <button
+              type="button"
+              class="guide-toggle w-full text-left p-6 flex items-start justify-between gap-4 min-h-[44px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-clinical"
+              aria-expanded="true"
+            >
+              <div class="flex items-start gap-4">
+                <span class="w-11 h-11 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage-dark" data-i18n="guides.t1Tag">Prenatal Wellness</span>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1" data-i18n="guides.t1Title">
+                    Exercise &amp; Fitness During Pregnancy
+                  </h3>
+                  <p class="text-sm text-ink-muted mt-1" data-i18n="guides.t1Sub">
+                    Safe prenatal movement &amp; stretches
+                  </p>
+                </div>
+              </div>
+              <span class="guide-chevron w-9 h-9 rounded-full bg-alabaster border border-clinical/10 flex items-center justify-center text-clinical shrink-0 mt-1" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="guide-panel">
+              <div class="guide-panel-inner">
+                <div class="px-6 pb-6 pt-2 border-t border-clinical/8 space-y-4">
+                  <p class="text-sm text-ink-muted leading-relaxed" data-i18n="guides.t1Summary">
+                    In an uncomplicated pregnancy, regular physical activity helps reduce lower-back discomfort, supports healthy blood pressure and glucose levels, improves sleep, and prepares your body for delivery and recovery.
+                  </p>
+                  <ul class="space-y-2 text-sm text-ink">
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t1B1">Aim for ~150 minutes of moderate-intensity movement weekly (brisk walking, swimming, stationary cycling, or prenatal strength).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t1B2">Include gentle daily mobility stretches: pelvic tilts, cat-cow, seated hip openers, and supported calf stretches; avoid flat-on-back exercises after the first trimester.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t1B3">Stop and contact your OB/GYN immediately if you experience vaginal bleeding, dizziness, chest pain, regular contractions, or fluid leakage.</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2 flex items-center justify-between gap-3">
+                    <a
+                      href="https://www.instagram.com/drdescobar/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-clinical hover:text-clinical-dark underline decoration-clinical/30 underline-offset-4"
+                    >
+                      <span data-i18n="guides.watchLink">Watch on @drdescobar</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic 2: Recurrent UTIs & Vaginal Health -->
+          <article class="guide-card bg-white rounded-2xl border border-clinical/12 shadow-card overflow-hidden luxury-transition" data-expanded="false">
+            <button
+              type="button"
+              class="guide-toggle w-full text-left p-6 flex items-start justify-between gap-4 min-h-[44px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-clinical"
+              aria-expanded="false"
+            >
+              <div class="flex items-start gap-4">
+                <span class="w-11 h-11 rounded-xl bg-clinical-tint text-clinical flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage-dark" data-i18n="guides.t2Tag">Gynecologic Health</span>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1" data-i18n="guides.t2Title">
+                    Recurrent UTIs &amp; Vaginal Health
+                  </h3>
+                  <p class="text-sm text-ink-muted mt-1" data-i18n="guides.t2Sub">
+                    Prevention, symptoms &amp; when to get evaluated
+                  </p>
+                </div>
+              </div>
+              <span class="guide-chevron w-9 h-9 rounded-full bg-alabaster border border-clinical/10 flex items-center justify-center text-clinical shrink-0 mt-1" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="guide-panel">
+              <div class="guide-panel-inner">
+                <div class="px-6 pb-6 pt-2 border-t border-clinical/8 space-y-4">
+                  <p class="text-sm text-ink-muted leading-relaxed" data-i18n="guides.t2Summary">
+                    Burning, urgency, or recurrent irritation is often misattributed to a single cause. Accurate testing distinguishes urinary tract infections (UTIs) from bacterial vaginosis, yeast, or pelvic floor tension so treatment actually resolves the issue.
+                  </p>
+                  <ul class="space-y-2 text-sm text-ink">
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t2B1">Daily prevention: stay well hydrated, urinate after intercourse, wear breathable cotton underwear, and avoid douches or scented washes that disrupt healthy lactobacilli.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t2B2">Request a targeted urine culture when UTIs recur (2+ in 6 months or 3+ in a year) rather than taking repeated blind antibiotics.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t2B3">Seek prompt medical evaluation for fever, back/flank pain, pelvic pain, abnormal discharge, or any urinary symptoms during pregnancy.</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="https://www.instagram.com/drdescobar/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-clinical hover:text-clinical-dark underline decoration-clinical/30 underline-offset-4"
+                    >
+                      <span data-i18n="guides.watchLink">Watch on @drdescobar</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic 3: Hormone Therapy & Menopause -->
+          <article class="guide-card bg-white rounded-2xl border border-clinical/12 shadow-card overflow-hidden luxury-transition" data-expanded="false">
+            <button
+              type="button"
+              class="guide-toggle w-full text-left p-6 flex items-start justify-between gap-4 min-h-[44px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-clinical"
+              aria-expanded="false"
+            >
+              <div class="flex items-start gap-4">
+                <span class="w-11 h-11 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage-dark" data-i18n="guides.t3Tag">Hormonal Transitions</span>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1" data-i18n="guides.t3Title">
+                    Hormone Therapy &amp; Menopause
+                  </h3>
+                  <p class="text-sm text-ink-muted mt-1" data-i18n="guides.t3Sub">
+                    Navigating hot flashes &amp; hormonal options
+                  </p>
+                </div>
+              </div>
+              <span class="guide-chevron w-9 h-9 rounded-full bg-alabaster border border-clinical/10 flex items-center justify-center text-clinical shrink-0 mt-1" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="guide-panel">
+              <div class="guide-panel-inner">
+                <div class="px-6 pb-6 pt-2 border-t border-clinical/8 space-y-4">
+                  <p class="text-sm text-ink-muted leading-relaxed" data-i18n="guides.t3Summary">
+                    Perimenopause and menopause are natural transitions, yet symptoms like hot flashes, night sweats, disrupted sleep, and vaginal dryness should never be dismissed as something you simply have to endure.
+                  </p>
+                  <ul class="space-y-2 text-sm text-ink">
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t3B1">Menopausal Hormone Therapy (MHT) is the most effective treatment for moderate-to-severe hot flashes and helps protect bone density when started appropriately.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t3B2">Delivery matters: transdermal estrogen patches or gels and local vaginal estrogen offer tailored profiles depending on your health history.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t3B3">FDA-approved non-hormonal medications and lifestyle strategies provide strong alternatives for women who prefer or require hormone-free care.</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="https://www.instagram.com/drdescobar/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-clinical hover:text-clinical-dark underline decoration-clinical/30 underline-offset-4"
+                    >
+                      <span data-i18n="guides.watchLink">Watch on @drdescobar</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic 4: Prenatal Checkups & Heart Health -->
+          <article class="guide-card bg-white rounded-2xl border border-clinical/12 shadow-card overflow-hidden luxury-transition" data-expanded="false">
+            <button
+              type="button"
+              class="guide-toggle w-full text-left p-6 flex items-start justify-between gap-4 min-h-[44px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-clinical"
+              aria-expanded="false"
+            >
+              <div class="flex items-start gap-4">
+                <span class="w-11 h-11 rounded-xl bg-clinical-tint text-clinical flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage-dark" data-i18n="guides.t4Tag">Maternal &amp; Heart Health</span>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1" data-i18n="guides.t4Title">
+                    Prenatal Checkups &amp; Heart Health
+                  </h3>
+                  <p class="text-sm text-ink-muted mt-1" data-i18n="guides.t4Sub">
+                    Essential questions for every visit
+                  </p>
+                </div>
+              </div>
+              <span class="guide-chevron w-9 h-9 rounded-full bg-alabaster border border-clinical/10 flex items-center justify-center text-clinical shrink-0 mt-1" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="guide-panel">
+              <div class="guide-panel-inner">
+                <div class="px-6 pb-6 pt-2 border-t border-clinical/8 space-y-4">
+                  <p class="text-sm text-ink-muted leading-relaxed" data-i18n="guides.t4Summary">
+                    Pregnancy places healthy demand on your cardiovascular system—making prenatal checkups a vital opportunity to monitor blood pressure, screen early for preeclampsia or gestational diabetes, and protect long-term heart health.
+                  </p>
+                  <ul class="space-y-2 text-sm text-ink">
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t4B1">Ask at each visit: "How is my blood pressure trending compared to my baseline, and should I monitor it at home?"</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t4B2">Review your lab and ultrasound timeline—including glucose screening, iron/anemia checks, and recommended vaccines (Tdap, RSV, influenza).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-clinical mt-2 shrink-0" aria-hidden="true"></span>
+                      <span data-i18n="guides.t4B3">Know warning signs that warrant immediate evaluation: persistent severe headache, vision changes, upper abdominal pain, or sudden facial/hand swelling.</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="https://www.instagram.com/drdescobar/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-clinical hover:text-clinical-dark underline decoration-clinical/30 underline-offset-4"
+                    >
+                      <span data-i18n="guides.watchLink">Watch on @drdescobar</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE OB/GYN SERVICES GRID -->
+    <section id="services" class="py-14 sm:py-20 lg:py-24 bg-white border-y border-clinical/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl space-y-3 mb-10 sm:mb-12">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-sage-dark" data-i18n="services.eyebrow">
+            Clinical Care Pillars
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink leading-tight" data-i18n="services.heading">
+            Core OB/GYN Services
+          </h2>
+          <p class="text-base text-ink-muted leading-relaxed" data-i18n="services.subtitle">
+            Comprehensive care tailored to each chapter of a woman's life—from first prenatal visits to preventive wellness and menopause support.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Service 1 -->
+          <div class="bg-alabaster rounded-2xl p-6 sm:p-8 border border-clinical/10 hover-lift luxury-transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-clinical text-white flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 4m0 3h.01" />
+                  </svg>
+                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-clinical/10 text-clinical" data-i18n="services.s1Badge">Obstetrics</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="services.s1Title">
+                Comprehensive Prenatal &amp; Obstetric Care
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed" data-i18n="services.s1Desc">
+                Preconception counseling, routine and attentive prenatal monitoring, gestational diabetes and blood pressure management, delivery planning, and fourth-trimester postpartum support.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-clinical/10 flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s1Tag1">Prenatal Visits</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s1Tag2">Cardio-Obstetric Monitoring</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s1Tag3">Postpartum Care</span>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="bg-alabaster rounded-2xl p-6 sm:p-8 border border-clinical/10 hover-lift luxury-transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-sage text-white flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-clinical/10 text-clinical" data-i18n="services.s2Badge">Gynecology</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="services.s2Title">
+                Preventive Gynecology &amp; Annual Exams
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed" data-i18n="services.s2Desc">
+                Respectful well-woman exams, Pap smear and HPV screening, individualized contraception guidance, pelvic pain or irregular bleeding evaluation, and recurrent UTI or vaginal infection workups.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-clinical/10 flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s2Tag1">Well-Woman Exams</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s2Tag2">Cervical Screening</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s2Tag3">Contraception</span>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="bg-alabaster rounded-2xl p-6 sm:p-8 border border-clinical/10 hover-lift luxury-transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-clinical-tint text-clinical flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                  </svg>
+                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-clinical/10 text-clinical" data-i18n="services.s3Badge">Midlife &amp; Hormones</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="services.s3Title">
+                Menopause &amp; Hormonal Wellness
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed" data-i18n="services.s3Desc">
+                Personalized care for perimenopause and menopause, addressing hot flashes, sleep changes, mood, and bone/metabolic health through evidence-based hormonal and non-hormonal pathways.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-clinical/10 flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s3Tag1">Menopause Care</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s3Tag2">Hormone Options</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s3Tag3">Bone &amp; Heart Health</span>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="bg-alabaster rounded-2xl p-6 sm:p-8 border border-clinical/10 hover-lift luxury-transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-clinical text-white flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+                  </svg>
+                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-clinical/10 text-clinical" data-i18n="services.s4Badge">English &amp; Español</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="services.s4Title">
+                Bilingual Patient Consultations
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed" data-i18n="services.s4Desc">
+                Unhurried consultations conducted directly in fluent English or Spanish—reviewing lab results, ultrasound findings, or second opinions with cultural understanding and crystal-clear explanations.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-clinical/10 flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s4Tag1">100% Bilingual</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s4Tag2">Second Opinions</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-sage-light text-sage-dark" data-i18n="services.s4Tag3">Lab Review</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENT / INQUIRY FORM SECTION -->
+    <section id="consultation" class="py-14 sm:py-20 lg:py-24 bg-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 min-w-0 space-y-6">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-sage-dark" data-i18n="form.eyebrow">
+              Patient Scheduling
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink leading-tight" data-i18n="form.heading">
+              Request a Consultation
+            </h2>
+            <p class="text-base text-ink-muted leading-relaxed" data-i18n="form.subtitle">
+              Share your preferred language, contact details, and reason for visit. Our care team reviews inquiries promptly to coordinate an appointment in English or Español.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-clinical/10">
+                <span class="w-9 h-9 rounded-xl bg-clinical-tint text-clinical flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-display font-semibold text-sm text-ink" data-i18n="form.info1Title">Unhurried Bilingual Visits</p>
+                  <p class="text-xs sm:text-sm text-ink-muted mt-0.5" data-i18n="form.info1Desc">Every visit is conducted in your preferred language so no question goes unanswered.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-clinical/10">
+                <span class="w-9 h-9 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-display font-semibold text-sm text-ink" data-i18n="form.info2Title">Urgent Symptoms Notice</p>
+                  <p class="text-xs sm:text-sm text-ink-muted mt-0.5" data-i18n="form.info2Desc">This form is for routine scheduling inquiries. For medical emergencies, please call 911 or visit the nearest emergency room.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Card -->
+          <div class="lg:col-span-7 min-w-0">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-clinical/12 shadow-luxury">
+
+              <!-- Form Element -->
+              <form id="consultation-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="fullName" class="block text-sm font-semibold text-ink mb-2" data-i18n="form.nameLabel">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      required
+                      autocomplete="name"
+                      placeholder="e.g., María Fernanda López"
+                      data-i18n-placeholder="form.namePlaceholder"
+                      class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-alabaster border border-clinical/20 text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-clinical focus:ring-2 focus:ring-clinical/15 luxury-transition"
+                    />
+                  </div>
+
+                  <!-- Phone / WhatsApp -->
+                  <div>
+                    <label for="phone" class="block text-sm font-semibold text-ink mb-2" data-i18n="form.phoneLabel">
+                      Phone / WhatsApp *
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      required
+                      autocomplete="tel"
+                      placeholder="(555) 234-5678"
+                      data-i18n-placeholder="form.phonePlaceholder"
+                      class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-alabaster border border-clinical/20 text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-clinical focus:ring-2 focus:ring-clinical/15 luxury-transition"
+                    />
+                  </div>
+                </div>
+
+                <!-- Preferred Language -->
+                <div>
+                  <span class="block text-sm font-semibold text-ink mb-2" data-i18n="form.langLabel">
+                    Preferred Language *
+                  </span>
+                  <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Preferred Language">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="preferredLanguage" value="English" class="peer sr-only" checked />
+                      <span class="min-h-[48px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-clinical/20 bg-alabaster text-sm font-semibold text-ink-muted peer-checked:bg-clinical peer-checked:text-white peer-checked:border-clinical luxury-transition">
+                        English
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="preferredLanguage" value="Español" class="peer sr-only" />
+                      <span class="min-h-[48px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-clinical/20 bg-alabaster text-sm font-semibold text-ink-muted peer-checked:bg-clinical peer-checked:text-white peer-checked:border-clinical luxury-transition">
+                        Español
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Reason for Visit -->
+                  <div>
+                    <label for="visitReason" class="block text-sm font-semibold text-ink mb-2" data-i18n="form.reasonLabel">
+                      Reason for Visit *
+                    </label>
+                    <select
+                      id="visitReason"
+                      name="visitReason"
+                      required
+                      class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-alabaster border border-clinical/20 text-ink focus:outline-none focus:border-clinical focus:ring-2 focus:ring-clinical/15 luxury-transition"
+                    >
+                      <option value="prenatal" data-i18n="form.reasonOpt1">Prenatal &amp; Obstetric Care</option>
+                      <option value="annual" data-i18n="form.reasonOpt2">Annual Well-Woman Exam</option>
+                      <option value="menopause" data-i18n="form.reasonOpt3">Menopause &amp; Hormone Wellness</option>
+                      <option value="uti" data-i18n="form.reasonOpt4">UTI / Vaginal Health Evaluation</option>
+                      <option value="consult" data-i18n="form.reasonOpt5">Bilingual Consultation / Other</option>
+                    </select>
+                  </div>
+
+                  <!-- Preferred Time -->
+                  <div>
+                    <label for="preferredTime" class="block text-sm font-semibold text-ink mb-2" data-i18n="form.timeLabel">
+                      Preferred Time *
+                    </label>
+                    <select
+                      id="preferredTime"
+                      name="preferredTime"
+                      required
+                      class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-alabaster border border-clinical/20 text-ink focus:outline-none focus:border-clinical focus:ring-2 focus:ring-clinical/15 luxury-transition"
+                    >
+                      <option value="morning" data-i18n="form.timeOpt1">Morning (9:00 AM – 12:00 PM)</option>
+                      <option value="afternoon" data-i18n="form.timeOpt2">Afternoon (1:00 PM – 5:00 PM)</option>
+                      <option value="flexible" data-i18n="form.timeOpt3">Flexible / First Available</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Inline Validation Feedback -->
+                <p id="form-error" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3" role="alert"></p>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                  <button
+                    type="submit"
+                    class="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-clinical text-white font-semibold text-base shadow-luxury hover:bg-clinical-dark luxury-transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-clinical"
+                  >
+                    <span data-i18n="form.submitBtn">Request Consultation</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="text-xs text-ink-muted text-center leading-relaxed" data-i18n="form.privacyNote">
+                  Preview mode: Submitting displays an instant confirmation summary without transmitting personal health data.
+                </p>
+              </form>
+
+              <!-- Instant On-Page Confirmation State -->
+              <div id="form-confirmation" class="hidden text-center py-4 space-y-6" aria-live="polite">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-sage-light border border-sage-border text-sage-dark flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+
+                <div class="space-y-2">
+                  <h3 class="font-display font-bold text-2xl text-ink" data-i18n="form.confirmTitle">
+                    Consultation Request Received
+                  </h3>
+                  <p class="text-sm sm:text-base text-ink-muted max-w-md mx-auto" data-i18n="form.confirmSubtitle">
+                    Thank you! Our bilingual team has noted your request and will follow up at your preferred number.
+                  </p>
+                </div>
+
+                <!-- Summary Receipt Card -->
+                <div class="bg-alabaster rounded-2xl p-5 border border-clinical/12 text-left max-w-md mx-auto space-y-2.5 text-sm">
+                  <div class="flex justify-between gap-4 border-b border-clinical/10 pb-2">
+                    <span class="text-ink-muted font-medium" data-i18n="form.summaryName">Patient</span>
+                    <span id="confirm-name" class="font-semibold text-ink text-right"></span>
+                  </div>
+                  <div class="flex justify-between gap-4 border-b border-clinical/10 pb-2">
+                    <span class="text-ink-muted font-medium" data-i18n="form.summaryPhone">Phone / WhatsApp</span>
+                    <span id="confirm-phone" class="font-semibold text-ink text-right"></span>
+                  </div>
+                  <div class="flex justify-between gap-4 border-b border-clinical/10 pb-2">
+                    <span class="text-ink-muted font-medium" data-i18n="form.summaryLang">Language</span>
+                    <span id="confirm-lang" class="font-semibold text-clinical text-right"></span>
+                  </div>
+                  <div class="flex justify-between gap-4 border-b border-clinical/10 pb-2">
+                    <span class="text-ink-muted font-medium" data-i18n="form.summaryReason">Reason</span>
+                    <span id="confirm-reason" class="font-semibold text-ink text-right"></span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-ink-muted font-medium" data-i18n="form.summaryTime">Preferred Time</span>
+                    <span id="confirm-time" class="font-semibold text-ink text-right"></span>
+                  </div>
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    id="reset-form-btn"
+                    class="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-clinical/25 text-clinical font-semibold text-sm hover:bg-clinical-tint luxury-transition cursor-pointer"
+                    data-i18n="form.resetBtn"
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-clinical text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+
+        <!-- Brand & Instagram -->
+        <div class="md:col-span-5 min-w-0 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-white text-clinical flex items-center justify-center font-display font-bold text-base">
+              DE
+            </span>
+            <div>
+              <p class="font-display font-bold text-lg leading-tight">Dr. D. Escobar, MD, FACOG</p>
+              <p class="text-xs text-white/75" data-i18n="footer.credential">Board-Certified OB/GYN • Bilingual Care</p>
+            </div>
+          </div>
+          <p class="text-sm text-white/80 leading-relaxed max-w-sm" data-i18n="footer.bio">
+            Evidence-based women's health, prenatal guidance, and preventive gynecology in English and Español.
+          </p>
+          <a
+            href="https://www.instagram.com/drdescobar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-semibold text-white luxury-transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.55a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+            </svg>
+            <span data-i18n="footer.igLink">Instagram @drdescobar</span>
+          </a>
+        </div>
+
+        <!-- Clinic Address & Hours Placeholder -->
+        <div class="md:col-span-4 min-w-0 space-y-3">
+          <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-sage-border" data-i18n="footer.clinicHeading">
+            Clinic Location &amp; Hours
+          </h3>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2 text-sm text-white/85">
+            <p class="font-semibold text-white" data-i18n="footer.clinicName">Women's Health &amp; OB/GYN Practice (Placeholder)</p>
+            <p data-i18n="footer.clinicAddress">123 Medical Plaza, Suite 400 • New York / Clinic Address</p>
+            <p class="text-white/75" data-i18n="footer.clinicHours">Mon – Fri: 9:00 AM – 5:00 PM • Sat: By Appointment</p>
+            <p class="text-white/75" data-i18n="footer.clinicPhone">Office / WhatsApp: (000) 000-0000</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 min-w-0 space-y-3">
+          <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-sage-border" data-i18n="footer.linksHeading">
+            Quick Navigation
+          </h3>
+          <ul class="space-y-1 text-sm text-white/80">
+            <li><a href="#about" class="inline-flex items-center min-h-[36px] hover:text-white luxury-transition" data-i18n="nav.about">About &amp; Credentials</a></li>
+            <li><a href="#guides" class="inline-flex items-center min-h-[36px] hover:text-white luxury-transition" data-i18n="nav.guides">Patient Guides</a></li>
+            <li><a href="#services" class="inline-flex items-center min-h-[36px] hover:text-white luxury-transition" data-i18n="nav.services">Services</a></li>
+            <li><a href="#consultation" class="inline-flex items-center min-h-[36px] hover:text-white luxury-transition" data-i18n="nav.contact">Consultation</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Medical Disclaimer & Copyright -->
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
+        <p class="max-w-3xl leading-relaxed" data-i18n="footer.disclaimer">
+          Medical Disclaimer: Educational content only; not a substitute for personal medical advice, diagnosis, or treatment. Always consult a qualified physician regarding any medical condition or pregnancy concern.
+        </p>
+        <p class="shrink-0" data-i18n="footer.copyright">
+          © 2026 Dr. D. Escobar. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Clean Vanilla JavaScript: Bilingual Dictionary, Accordions, Mobile Menu & Form State -->
+  <script>
+    const translations = {
+      en: {
+        metaTitle: "Dr. D. Escobar, MD, FACOG | Bilingual OB/GYN Care (@drdescobar)",
+        "nav.subtitle": "Board-Certified OB/GYN",
+        "nav.about": "About & Credentials",
+        "nav.guides": "Patient Guides",
+        "nav.services": "Services",
+        "nav.contact": "Consultation",
+        "nav.cta": "Book Visit",
+
+        "hero.badge": "Board-Certified OB/GYN • Bilingual Care (English & Español)",
+        "hero.headline": "Compassionate, Evidence-Based Women's Health & Prenatal Care",
+        "hero.subheadline": "Trained at Bronx-Lebanon Hospital / Mount Sinai, Dr. D. Escobar combines rigorous New York academic medical training with clear, unhurried patient education—empowering women across every stage of life in both English and Spanish.",
+        "hero.ctaPrimary": "Request a Consultation",
+        "hero.ctaSecondary": "Explore Patient Guides",
+        "hero.trust1Title": "Mt. Sinai / Bronx-Lebanon",
+        "hero.trust1Desc": "OB/GYN Residency Training",
+        "hero.trust2Title": "Originally from Colombia",
+        "hero.trust2Desc": "Warm, culturally attentive care",
+        "hero.trust3Title": "@drdescobar Education",
+        "hero.trust3Desc": "Trusted Spanish & English Reels",
+        "hero.fallbackSubtitle": "Board-Certified OB/GYN • @drdescobar",
+        "hero.floatingTitle": "ABOG Board-Certified",
+        "hero.floatingSub": "Bronx-Lebanon / Mt. Sinai Residency",
+        "hero.imgAlt": "Portrait of Dr. D. Escobar, Board-Certified OB/GYN",
+
+        "about.eyebrow": "Meet Dr. D. Escobar",
+        "about.heading": "Clinical Excellence Rooted in Empathy & Clear Communication",
+        "about.p1": "Originally from Colombia, Dr. D. Escobar completed his Obstetrics and Gynecology residency at Bronx-Lebanon Hospital / Mount Sinai in New York—an intensive clinical environment that shaped his commitment to both high-level medical precision and deeply respectful bedside care.",
+        "about.p2": "He believes preventive medicine starts with conversation. Whether guiding expectant mothers through pregnancy or addressing hormonal transitions, Dr. Escobar ensures every patient feels heard, informed, and confident in her native language.",
+        "about.quote": "\"When a woman truly understands what is happening in her body—without medical jargon or rushed visits—she can make decisions with peace of mind.\"",
+        "about.quoteAuthor": "— Dr. D. Escobar, MD, FACOG",
+        "about.c1Title": "Bronx-Lebanon / Mount Sinai Residency",
+        "about.c1Desc": "Completed rigorous OB/GYN residency training at Bronx-Lebanon Hospital / Mount Sinai, managing diverse, high-acuity obstetric and gynecologic care.",
+        "about.c2Title": "Board-Certified Specialist",
+        "about.c2Desc": "Board-Certified in Obstetrics and Gynecology, adhering to evidence-based ACOG guidelines across prenatal, preventive, and hormonal medicine.",
+        "about.c3Title": "Colombian Roots & Bilingual Care",
+        "about.c3Desc": "Originally from Colombia, offering natural, culturally attuned consultations in both English and Spanish without language barriers.",
+        "about.c4Title": "Preventive & Educational Focus",
+        "about.c4Desc": "Dedicated to proactive screening, cardiovascular awareness in pregnancy, and accessible patient education via @drdescobar.",
+
+        "guides.eyebrow": "Patient Education & Reel Topics",
+        "guides.heading": "Evidence-Based Guides from @drdescobar",
+        "guides.subtitle": "Explore clear, medically grounded summaries inspired by Dr. Escobar's most requested educational Reels. Select any topic below to expand the clinical takeaways.",
+        "guides.followBtn": "Follow @drdescobar",
+        "guides.watchLink": "Watch on @drdescobar",
+
+        "guides.t1Tag": "Prenatal Wellness",
+        "guides.t1Title": "Exercise & Fitness During Pregnancy",
+        "guides.t1Sub": "Safe prenatal movement & stretches",
+        "guides.t1Summary": "In an uncomplicated pregnancy, regular physical activity helps reduce lower-back discomfort, supports healthy blood pressure and glucose levels, improves sleep, and prepares your body for delivery and recovery.",
+        "guides.t1B1": "Aim for ~150 minutes of moderate-intensity movement weekly (brisk walking, swimming, stationary cycling, or prenatal strength).",
+        "guides.t1B2": "Include gentle daily mobility stretches: pelvic tilts, cat-cow, seated hip openers, and supported calf stretches; avoid flat-on-back exercises after the first trimester.",
+        "guides.t1B3": "Stop and contact your OB/GYN immediately if you experience vaginal bleeding, dizziness, chest pain, regular contractions, or fluid leakage.",
+
+        "guides.t2Tag": "Gynecologic Health",
+        "guides.t2Title": "Recurrent UTIs & Vaginal Health",
+        "guides.t2Sub": "Prevention, symptoms & when to get evaluated",
+        "guides.t2Summary": "Burning, urgency, or recurrent irritation is often misattributed to a single cause. Accurate testing distinguishes urinary tract infections (UTIs) from bacterial vaginosis, yeast, or pelvic floor tension so treatment actually resolves the issue.",
+        "guides.t2B1": "Daily prevention: stay well hydrated, urinate after intercourse, wear breathable cotton underwear, and avoid douches or scented washes that disrupt healthy lactobacilli.",
+        "guides.t2B2": "Request a targeted urine culture when UTIs recur (2+ in 6 months or 3+ in a year) rather than taking repeated blind antibiotics.",
+        "guides.t2B3": "Seek prompt medical evaluation for fever, back/flank pain, pelvic pain, abnormal discharge, or any urinary symptoms during pregnancy.",
+
+        "guides.t3Tag": "Hormonal Transitions",
+        "guides.t3Title": "Hormone Therapy & Menopause",
+        "guides.t3Sub": "Navigating hot flashes & hormonal options",
+        "guides.t3Summary": "Perimenopause and menopause are natural transitions, yet symptoms like hot flashes, night sweats, disrupted sleep, and vaginal dryness should never be dismissed as something you simply have to endure.",
+        "guides.t3B1": "Menopausal Hormone Therapy (MHT) is the most effective treatment for moderate-to-severe hot flashes and helps protect bone density when started appropriately.",
+        "guides.t3B2": "Delivery matters: transdermal estrogen patches or gels and local vaginal estrogen offer tailored profiles depending on your health history.",
+        "guides.t3B3": "FDA-approved non-hormonal medications and lifestyle strategies provide strong alternatives for women who prefer or require hormone-free care.",
+
+        "guides.t4Tag": "Maternal & Heart Health",
+        "guides.t4Title": "Prenatal Checkups & Heart Health",
+        "guides.t4Sub": "Essential questions for every visit",
+        "guides.t4Summary": "Pregnancy places healthy demand on your cardiovascular system—making prenatal checkups a vital opportunity to monitor blood pressure, screen early for preeclampsia or gestational diabetes, and protect long-term heart health.",
+        "guides.t4B1": "Ask at each visit: \"How is my blood pressure trending compared to my baseline, and should I monitor it at home?\"",
+        "guides.t4B2": "Review your lab and ultrasound timeline—including glucose screening, iron/anemia checks, and recommended vaccines (Tdap, RSV, influenza).",
+        "guides.t4B3": "Know warning signs that warrant immediate evaluation: persistent severe headache, vision changes, upper abdominal pain, or sudden facial/hand swelling.",
+
+        "services.eyebrow": "Clinical Care Pillars",
+        "services.heading": "Core OB/GYN Services",
+        "services.subtitle": "Comprehensive care tailored to each chapter of a woman's life—from first prenatal visits to preventive wellness and menopause support.",
+        "services.s1Badge": "Obstetrics",
+        "services.s1Title": "Comprehensive Prenatal & Obstetric Care",
+        "services.s1Desc": "Preconception counseling, routine and attentive prenatal monitoring, gestational diabetes and blood pressure management, delivery planning, and fourth-trimester postpartum support.",
+        "services.s1Tag1": "Prenatal Visits",
+        "services.s1Tag2": "Cardio-Obstetric Monitoring",
+        "services.s1Tag3": "Postpartum Care",
+
+        "services.s2Badge": "Gynecology",
+        "services.s2Title": "Preventive Gynecology & Annual Exams",
+        "services.s2Desc": "Respectful well-woman exams, Pap smear and HPV screening, individualized contraception guidance, pelvic pain or irregular bleeding evaluation, and recurrent UTI or vaginal infection workups.",
+        "services.s2Tag1": "Well-Woman Exams",
+        "services.s2Tag2": "Cervical Screening",
+        "services.s2Tag3": "Contraception",
+
+        "services.s3Badge": "Midlife & Hormones",
+        "services.s3Title": "Menopause & Hormonal Wellness",
+        "services.s3Desc": "Personalized care for perimenopause and menopause, addressing hot flashes, sleep changes, mood, and bone/metabolic health through evidence-based hormonal and non-hormonal pathways.",
+        "services.s3Tag1": "Menopause Care",
+        "services.s3Tag2": "Hormone Options",
+        "services.s3Tag3": "Bone & Heart Health",
+
+        "services.s4Badge": "English & Español",
+        "services.s4Title": "Bilingual Patient Consultations",
+        "services.s4Desc": "Unhurried consultations conducted directly in fluent English or Spanish—reviewing lab results, ultrasound findings, or second opinions with cultural understanding and crystal-clear explanations.",
+        "services.s4Tag1": "100% Bilingual",
+        "services.s4Tag2": "Second Opinions",
+        "services.s4Tag3": "Lab Review",
+
+        "form.eyebrow": "Patient Scheduling",
+        "form.heading": "Request a Consultation",
+        "form.subtitle": "Share your preferred language, contact details, and reason for visit. Our care team reviews inquiries promptly to coordinate an appointment in English or Español.",
+        "form.info1Title": "Unhurried Bilingual Visits",
+        "form.info1Desc": "Every visit is conducted in your preferred language so no question goes unanswered.",
+        "form.info2Title": "Urgent Symptoms Notice",
+        "form.info2Desc": "This form is for routine scheduling inquiries. For medical emergencies, please call 911 or visit the nearest emergency room.",
+        "form.nameLabel": "Full Name *",
+        "form.namePlaceholder": "e.g., María Fernanda López",
+        "form.phoneLabel": "Phone / WhatsApp *",
+        "form.phonePlaceholder": "(555) 234-5678",
+        "form.langLabel": "Preferred Language *",
+        "form.reasonLabel": "Reason for Visit *",
+        "form.reasonOpt1": "Prenatal & Obstetric Care",
+        "form.reasonOpt2": "Annual Well-Woman Exam",
+        "form.reasonOpt3": "Menopause & Hormone Wellness",
+        "form.reasonOpt4": "UTI / Vaginal Health Evaluation",
+        "form.reasonOpt5": "Bilingual Consultation / Other",
+        "form.timeLabel": "Preferred Time *",
+        "form.timeOpt1": "Morning (9:00 AM – 12:00 PM)",
+        "form.timeOpt2": "Afternoon (1:00 PM – 5:00 PM)",
+        "form.timeOpt3": "Flexible / First Available",
+        "form.submitBtn": "Request Consultation",
+        "form.privacyNote": "Preview mode: Submitting displays an instant confirmation summary without transmitting personal health data.",
+        "form.errorRequired": "Please enter both your full name and a valid phone or WhatsApp number.",
+        "form.confirmTitle": "Consultation Request Received",
+        "form.confirmSubtitle": "Thank you! Our bilingual team has noted your request and will follow up at your preferred number.",
+        "form.summaryName": "Patient",
+        "form.summaryPhone": "Phone / WhatsApp",
+        "form.summaryLang": "Language",
+        "form.summaryReason": "Reason",
+        "form.summaryTime": "Preferred Time",
+        "form.resetBtn": "Submit Another Inquiry",
+
+        "footer.credential": "Board-Certified OB/GYN • Bilingual Care",
+        "footer.bio": "Evidence-based women's health, prenatal guidance, and preventive gynecology in English and Español.",
+        "footer.igLink": "Instagram @drdescobar",
+        "footer.clinicHeading": "Clinic Location & Hours",
+        "footer.clinicName": "Women's Health & OB/GYN Practice (Placeholder)",
+        "footer.clinicAddress": "123 Medical Plaza, Suite 400 • Clinic Address",
+        "footer.clinicHours": "Mon – Fri: 9:00 AM – 5:00 PM • Sat: By Appointment",
+        "footer.clinicPhone": "Office / WhatsApp: (000) 000-0000",
+        "footer.linksHeading": "Quick Navigation",
+        "footer.disclaimer": "Medical Disclaimer: Educational content only; not a substitute for personal medical advice, diagnosis, or treatment. Always consult a qualified physician regarding any medical condition or pregnancy concern.",
+        "footer.copyright": "© 2026 Dr. D. Escobar. All rights reserved."
+      },
+      es: {
+        metaTitle: "Dr. D. Escobar, MD, FACOG | Ginecología y Obstetricia Bilingüe (@drdescobar)",
+        "nav.subtitle": "Ginecología y Obstetricia",
+        "nav.about": "Perfil y Credenciales",
+        "nav.guides": "Guías para Pacientes",
+        "nav.services": "Servicios",
+        "nav.contact": "Consulta",
+        "nav.cta": "Solicitar Cita",
+
+        "hero.badge": "Ginecólogo y Obstetra Certificado • Atención Bilingüe (English & Español)",
+        "hero.headline": "Cuidado Ginecológico y Prenatal Basado en Evidencia, con Calidez Humana",
+        "hero.subheadline": "Con especialidad realizada en Bronx-Lebanon Hospital / Mount Sinai, el Dr. D. Escobar combina formación académica de alto nivel en Nueva York con educación médica clara y sin prisas, acompañando a cada mujer en su idioma.",
+        "hero.ctaPrimary": "Solicitar una Consulta",
+        "hero.ctaSecondary": "Explorar Guías para Pacientes",
+        "hero.trust1Title": "Mt. Sinai / Bronx-Lebanon",
+        "hero.trust1Desc": "Residencia en Ginecología y Obstetricia",
+        "hero.trust2Title": "Orgullosamente Colombiano",
+        "hero.trust2Desc": "Trato cercano y culturalmente sensible",
+        "hero.trust3Title": "Educación en @drdescobar",
+        "hero.trust3Desc": "Reels médicos en Español e Inglés",
+        "hero.fallbackSubtitle": "Ginecólogo y Obstetra Certificado • @drdescobar",
+        "hero.floatingTitle": "Certificado por el Board (ABOG)",
+        "hero.floatingSub": "Residencia Bronx-Lebanon / Mt. Sinai",
+        "hero.imgAlt": "Retrato del Dr. D. Escobar, Ginecólogo y Obstetra Certificado",
+
+        "about.eyebrow": "Conozca al Dr. D. Escobar",
+        "about.heading": "Excelencia Clínica Guiada por la Empatía y la Comunicación Clara",
+        "about.p1": "Originario de Colombia, el Dr. D. Escobar completó su residencia en Obstetricia y Ginecología en Bronx-Lebanon Hospital / Mount Sinai en Nueva York—un centro de alta complejidad que consolidó su precisión clínica y su profundo respeto por cada paciente.",
+        "about.p2": "Cree firmemente que la medicina preventiva comienza escuchando con atención. Ya sea durante el control prenatal o en etapas de transición hormonal, el Dr. Escobar se asegura de que cada mujer reciba explicaciones claras y honestas en su propio idioma.",
+        "about.quote": "\"Cuando una mujer comprende realmente lo que ocurre en su cuerpo—sin tecnicismos ni consultas apresuradas—puede tomar decisiones sobre su salud con total tranquilidad.\"",
+        "about.quoteAuthor": "— Dr. D. Escobar, MD, FACOG",
+        "about.c1Title": "Residencia en Bronx-Lebanon / Mount Sinai",
+        "about.c1Desc": "Formación especializada de alta exigencia en Nueva York, atendiendo obstetricia de rutina, alto riesgo y ginecología integral.",
+        "about.c2Title": "Especialista Certificado (Board-Certified)",
+        "about.c2Desc": "Certificación oficial en Obstetricia y Ginecología, aplicando guías clínicas actualizadas basadas en evidencia científica (ACOG).",
+        "about.c3Title": "Raíces Colombianas y Atención Bilingüe",
+        "about.c3Desc": "Médico colombiano con atención directa en español e inglés, eliminando barreras de idioma para nuestras pacientes latinas.",
+        "about.c4Title": "Enfoque Preventivo y Educativo",
+        "about.c4Desc": "Comprometido con la prevención oportuna, la salud cardiovascular materna y la divulgación médica confiable en @drdescobar.",
+
+        "guides.eyebrow": "Educación para Pacientes y Temas de Reels",
+        "guides.heading": "Guías Médicas Basadas en Evidencia (@drdescobar)",
+        "guides.subtitle": "Explore resúmenes claros y confiables inspirados en los temas más consultados de los Reels del Dr. Escobar. Haga clic en cualquier tarjeta para ver las recomendaciones clave.",
+        "guides.followBtn": "Seguir a @drdescobar",
+        "guides.watchLink": "Ver en @drdescobar",
+
+        "guides.t1Tag": "Bienestar Prenatal",
+        "guides.t1Title": "Ejercicio y Actividad Física en el Embarazo",
+        "guides.t1Sub": "Movimiento seguro y estiramientos prenatales",
+        "guides.t1Summary": "En un embarazo sin complicaciones, el ejercicio regular alivia el dolor lumbar, ayuda a regular la presión arterial y la glucosa, mejora el descanso nocturno y prepara el cuerpo para el parto y la recuperación.",
+        "guides.t1B1": "Procure realizar unos 150 minutos semanales de actividad moderada (caminata a buen ritmo, natación, bicicleta estática o fuerza adaptada).",
+        "guides.t1B2": "Incluya estiramientos suaves diarios: inclinaciones pélvicas, postura gato-vaca, apertura suave de cadera y estiramiento de pantorrillas; evite ejercicios boca arriba tras el primer trimestre.",
+        "guides.t1B3": "Detenga el ejercicio y comuníquese con su obstetra de inmediato ante sangrado vaginal, mareos, dolor en el pecho, contracciones regulares o pérdida de líquido.",
+
+        "guides.t2Tag": "Salud Ginecológica",
+        "guides.t2Title": "Infecciones Urinarias Recurrentes y Salud Vaginal",
+        "guides.t2Sub": "Prevención, síntomas y cuándo acudir a consulta",
+        "guides.t2Summary": "El ardor, la urgencia al orinar o la molestia íntima recurrente no siempre tienen el mismo origen. Una evaluación médica precisa distingue entre infección urinaria, candidiasis, vaginosis bacteriana o tensión del suelo pélvico.",
+        "guides.t2B1": "Hábitos diarios protectores: buena hidratación, orinar después de tener relaciones sexuales, usar ropa interior de algodón y evitar duchas vaginales o jabones perfumados que alteran la flora protectora.",
+        "guides.t2B2": "Ante infecciones urinarias repetidas (2 o más en 6 meses, o 3 en un año), es fundamental realizar un urocultivo antes de repetir antibióticos.",
+        "guides.t2B3": "Consulte sin demora si presenta fiebre, dolor en la espalda baja o flancos, dolor pélvico, flujo inusual o cualquier molestia urinaria durante el embarazo.",
+
+        "guides.t3Tag": "Transición Hormonal",
+        "guides.t3Title": "Terapia Hormonal y Menopausia",
+        "guides.t3Sub": "Cómo manejar los bochornos y opciones hormonales",
+        "guides.t3Summary": "La perimenopausia y la menopausia son etapas naturales, pero síntomas como los bochornos (sofocos), sudores nocturnos, insomnio o sequedad vaginal no deben normalizarse como algo que deba soportar en silencio.",
+        "guides.t3B1": "La Terapia Hormonal de la Menopausia (THM) es el tratamiento más eficaz para los bochornos moderados a intensos y ayuda a proteger la densidad ósea cuando se inicia en el momento adecuado.",
+        "guides.t3B2": "La vía importa: el estrógeno transdérmico (parches o gel) y el estrógeno vaginal local permiten personalizar el tratamiento según su historial médico.",
+        "guides.t3B3": "Existen medicamentos no hormonales aprobados y ajustes de estilo de vida altamente efectivos para mujeres que prefieren o requieren opciones sin hormonas.",
+
+        "guides.t4Tag": "Salud Materna y Cardiovascular",
+        "guides.t4Title": "Controles Prenatales y Salud del Corazón",
+        "guides.t4Sub": "Preguntas esenciales para cada consulta",
+        "guides.t4Summary": "El embarazo representa una prueba natural para su sistema cardiovascular; por ello, cada control prenatal es clave para vigilar la presión arterial, detectar tempranamente preeclampsia o diabetes gestacional y cuidar su corazón a largo plazo.",
+        "guides.t4B1": "Pregunte en cada cita: \"¿Cómo va mi presión arterial frente a mi valor inicial y debo tomarla en casa?\"",
+        "guides.t4B2": "Revise su calendario de exámenes y ecografías, incluyendo la prueba de glucosa, control de hierro/anemia y vacunas recomendadas (Tdap, VRS, influenza).",
+        "guides.t4B3": "Conozca las señales de alerta que requieren atención inmediata: dolor de cabeza intenso que no cede, visión borrosa o destellos, dolor en la boca del estómago o hinchazón repentina en rostro y manos.",
+
+        "services.eyebrow": "Pilares de Atención Clínica",
+        "services.heading": "Servicios Principales de Ginecología y Obstetricia",
+        "services.subtitle": "Atención integral diseñada para acompañar cada etapa de la vida de la mujer—desde el control prenatal hasta la salud preventiva y la menopausia.",
+        "services.s1Badge": "Obstetricia",
+        "services.s1Title": "Cuidado Prenatal y Obstétrico Integral",
+        "services.s1Desc": "Consejería preconcepcional, controles prenatales completos, manejo de presión arterial y diabetes gestacional, preparación para el parto y seguimiento cercano en el posparto.",
+        "services.s1Tag1": "Control Prenatal",
+        "services.s1Tag2": "Vigilancia Cardio-Obstétrica",
+        "services.s1Tag3": "Atención Posparto",
+
+        "services.s2Badge": "Ginecología",
+        "services.s2Title": "Ginecología Preventiva y Chequeo Anual",
+        "services.s2Desc": "Examen ginecológico anual respetuoso, citología (Papanicolaou) y tamizaje de VPH, asesoría en planificación familiar, evaluación de sangrados o dolor pélvico y manejo de infecciones recurrentes.",
+        "services.s2Tag1": "Chequeo Anual",
+        "services.s2Tag2": "Prevención Cervical",
+        "services.s2Tag3": "Anticoncepción",
+
+        "services.s3Badge": "Etapa Madura y Hormonas",
+        "services.s3Title": "Menopausia y Bienestar Hormonal",
+        "services.s3Desc": "Acompañamiento personalizado en perimenopausia y menopausia para tratar bochornos, cambios del sueño, bienestar íntimo y salud ósea y metabólica con opciones hormonales y no hormonales.",
+        "services.s3Tag1": "Menopausia",
+        "services.s3Tag2": "Terapia Personalizada",
+        "services.s3Tag3": "Salud Ósea y Cardíaca",
+
+        "services.s4Badge": "English & Español",
+        "services.s4Title": "Consultas Bilingües para Pacientes",
+        "services.s4Desc": "Consultas sin afán en español o inglés nativo—explicando resultados de laboratorio, ecografías o segundas opiniones médicas con calidez cultural y total claridad.",
+        "services.s4Tag1": "100% Bilingüe",
+        "services.s4Tag2": "Segundas Opiniones",
+        "services.s4Tag3": "Revisión de Exámenes",
+
+        "form.eyebrow": "Agenda de Pacientes",
+        "form.heading": "Solicitar una Consulta",
+        "form.subtitle": "Indíquenos su idioma de preferencia, datos de contacto y motivo de consulta. Nuestro equipo revisa cada solicitud con prontitud para coordinar su cita en Español o English.",
+        "form.info1Title": "Consultas Bilingües Sin Prisas",
+        "form.info1Desc": "Su cita se realiza directamente en el idioma que prefiera para resolver todas sus dudas con confianza.",
+        "form.info2Title": "Aviso sobre Síntomas Urgentes",
+        "form.info2Desc": "Este formulario es para solicitudes de cita de rutina. Ante una emergencia médica, llame al 911 o acuda a urgencias de inmediato.",
+        "form.nameLabel": "Nombre Completo *",
+        "form.namePlaceholder": "Ej., María Fernanda López",
+        "form.phoneLabel": "Teléfono / WhatsApp *",
+        "form.phonePlaceholder": "(555) 234-5678",
+        "form.langLabel": "Idioma de Preferencia *",
+        "form.reasonLabel": "Motivo de Consulta *",
+        "form.reasonOpt1": "Control Prenatal y Obstetricia",
+        "form.reasonOpt2": "Chequeo Ginecológico Anual",
+        "form.reasonOpt3": "Menopausia y Salud Hormonal",
+        "form.reasonOpt4": "Infección Urinaria / Salud Vaginal",
+        "form.reasonOpt5": "Consulta Bilingüe / Otro Motivo",
+        "form.timeLabel": "Horario Preferido *",
+        "form.timeOpt1": "Mañana (9:00 AM – 12:00 PM)",
+        "form.timeOpt2": "Tarde (1:00 PM – 5:00 PM)",
+        "form.timeOpt3": "Flexible / Primer Espacio Disponible",
+        "form.submitBtn": "Enviar Solicitud de Consulta",
+        "form.privacyNote": "Modo de vista previa: Al enviar, se muestra una confirmación inmediata en pantalla sin transmitir datos clínicos.",
+        "form.errorRequired": "Por favor ingrese su nombre completo y un número de teléfono o WhatsApp válido.",
+        "form.confirmTitle": "Solicitud de Consulta Recibida",
+        "form.confirmSubtitle": "¡Gracias! Nuestro equipo bilingüe ha registrado su solicitud y se pondrá en contacto al número indicado.",
+        "form.summaryName": "Paciente",
+        "form.summaryPhone": "Teléfono / WhatsApp",
+        "form.summaryLang": "Idioma",
+        "form.summaryReason": "Motivo",
+        "form.summaryTime": "Horario Preferido",
+        "form.resetBtn": "Enviar Otra Solicitud",
+
+        "footer.credential": "Ginecólogo y Obstetra Certificado • Atención Bilingüe",
+        "footer.bio": "Salud femenina basada en evidencia, acompañamiento prenatal y ginecología preventiva en Español e Inglés.",
+        "footer.igLink": "Instagram @drdescobar",
+        "footer.clinicHeading": "Ubicación y Horarios",
+        "footer.clinicName": "Consultorio de Ginecología y Obstetricia (Referencia)",
+        "footer.clinicAddress": "123 Medical Plaza, Suite 400 • Dirección del Consultorio",
+        "footer.clinicHours": "Lun – Vie: 9:00 AM – 5:00 PM • Sáb: Con Cita Previa",
+        "footer.clinicPhone": "Teléfono / WhatsApp: (000) 000-0000",
+        "footer.linksHeading": "Navegación Rápida",
+        "footer.disclaimer": "Aviso Médico: Contenido exclusivamente educativo; no sustituye una valoración, diagnóstico ni tratamiento médico personalizado. Consulte siempre a su médico ante cualquier síntoma o duda durante el embarazo.",
+        "footer.copyright": "© 2026 Dr. D. Escobar. Todos los derechos reservados."
+      }
+    };
+
+    let currentLang = 'en';
+    let lastSubmittedData = null;
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      const dict = translations[lang];
+
+      document.documentElement.lang = lang;
+      document.title = dict.metaTitle;
+
+      // Update toggle buttons styling & ARIA
+      const btnEn = document.getElementById('lang-btn-en');
+      const btnEs = document.getElementById('lang-btn-es');
+      if (lang === 'en') {
+        btnEn.className = 'min-h-[38px] min-w-[44px] px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold luxury-transition bg-clinical text-white cursor-pointer';
+        btnEs.className = 'min-h-[38px] min-w-[44px] px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold luxury-transition text-ink-muted hover:text-clinical cursor-pointer';
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnEs.setAttribute('aria-pressed', 'false');
+      } else {
+        btnEs.className = 'min-h-[38px] min-w-[44px] px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold luxury-transition bg-clinical text-white cursor-pointer';
+        btnEn.className = 'min-h-[38px] min-w-[44px] px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold luxury-transition text-ink-muted hover:text-clinical cursor-pointer';
+        btnEs.setAttribute('aria-pressed', 'true');
+        btnEn.setAttribute('aria-pressed', 'false');
+      }
+
+      // Update all data-i18n text nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      // Update portrait alt attribute
+      const headshot = document.getElementById('doctor-headshot');
+      if (headshot && dict['hero.imgAlt']) {
+        headshot.setAttribute('alt', dict['hero.imgAlt']);
+      }
+
+      // Re-translate dynamic error or confirmation receipt if visible
+      const errorEl = document.getElementById('form-error');
+      if (errorEl && !errorEl.classList.contains('hidden')) {
+        errorEl.textContent = dict['form.errorRequired'];
+      }
+      if (lastSubmittedData) {
+        renderConfirmationSummary(lastSubmittedData);
+      }
+    }
+
+    // Mobile drawer toggle
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    mobileToggle.addEventListener('click', () => {
+      const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeMobileMenu();
+      } else {
+        mobileMenu.classList.remove('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'true');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Interactive Patient Education Cards
+    document.querySelectorAll('.guide-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.guide-card');
+        const isExpanded = card.getAttribute('data-expanded') === 'true';
+        const nextState = !isExpanded;
+        card.setAttribute('data-expanded', String(nextState));
+        btn.setAttribute('aria-expanded', String(nextState));
+      });
+    });
+
+    // Appointment Inquiry Form Handling
+    const form = document.getElementById('consultation-form');
+    const confirmationBox = document.getElementById('form-confirmation');
+    const formError = document.getElementById('form-error');
+    const resetBtn = document.getElementById('reset-form-btn');
+
+    function getOptionLabel(selectId, value) {
+      const select = document.getElementById(selectId);
+      const opt = Array.from(select.options).find((o) => o.value === value);
+      return opt ? opt.textContent : value;
+    }
+
+    function renderConfirmationSummary(data) {
+      document.getElementById('confirm-name').textContent = data.fullName;
+      document.getElementById('confirm-phone').textContent = data.phone;
+      document.getElementById('confirm-lang').textContent = data.preferredLanguage;
+      document.getElementById('confirm-reason').textContent = getOptionLabel('visitReason', data.reasonValue);
+      document.getElementById('confirm-time').textContent = getOptionLabel('preferredTime', data.timeValue);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const preferredLanguage = form.querySelector('input[name="preferredLanguage"]:checked')?.value || 'English';
+      const reasonValue = document.getElementById('visitReason').value;
+      const timeValue = document.getElementById('preferredTime').value;
+
+      if (!fullName || phone.replace(/\D/g, '').length < 7) {
+        formError.textContent = translations[currentLang]['form.errorRequired'];
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      lastSubmittedData = { fullName, phone, preferredLanguage, reasonValue, timeValue };
+      renderConfirmationSummary(lastSubmittedData);
+
+      form.classList.add('hidden');
+      confirmationBox.classList.remove('hidden');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      lastSubmittedData = null;
+      form.reset();
+      confirmationBox.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+
+    // Initialize default language cleanly
+    setLanguage('en');
+  </script>
+</body>
+</html>
